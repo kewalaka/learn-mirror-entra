@@ -29,7 +29,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - run: node --test links.test.mjs
+      - run: node --test links.test.mjs classify.test.mjs
       - run: node scripts/validate.mjs
       - name: Check engine runtime and eligible releases
         env:
