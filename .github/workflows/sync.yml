@@ -1,0 +1,44 @@
+name: Sync Entra
+on:
+  schedule:
+    - cron: '50 1,7,13,19 * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Ignore ETags and fetch every page
+        type: boolean
+        default: false
+concurrency:
+  group: learn-mirror
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Refresh and validate before publishing
+        env:
+          FULL: ${{ inputs.full || false }}
+        run: |
+          test "$(node -p 'process.versions.node')" = "$(cat .node-version)"
+          args=(--message-file="$RUNNER_TEMP/message" --max-minutes=50)
+          if [[ "$FULL" == true ]]; then args+=(--full); fi
+          node vendor/learn-mirror.cjs "${args[@]}"
+          node links.mjs
+          node scripts/validate.mjs
+          git add -A -- docs .learn-mirror/state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --cached --quiet -- docs; then
+            echo '[entra] Refresh incremental state' > "$RUNNER_TEMP/message"
+          fi
+          git commit -F "$RUNNER_TEMP/message"
+          git push origin HEAD:main

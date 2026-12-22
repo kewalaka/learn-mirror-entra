@@ -1,0 +1,39 @@
+{
+  "title": "Microsoft Entra",
+  "flat": true,
+  "collections": [
+    "entra"
+  ],
+  "topics": {
+    "entra": [
+      [
+        "Lifecycle",
+        "retir|deprecat|breaking change|end of support"
+      ],
+      [
+        "Conditional Access",
+        "conditional access|authentication strength"
+      ],
+      [
+        "Identity governance",
+        "access review|entitlement|privileged identity|lifecycle workflow"
+      ],
+      [
+        "Agent and workload identities",
+        "agent id|managed identity|workload identit"
+      ],
+      [
+        "Authentication",
+        "passkey|fido|multifactor|authentication"
+      ],
+      [
+        "Global Secure Access",
+        "global secure access|internet access|private access"
+      ],
+      [
+        "Permissions",
+        "role assignment|permission|consent"
+      ]
+    ]
+  }
+}

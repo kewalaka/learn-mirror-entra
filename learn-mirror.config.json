@@ -7,5 +7,7 @@
     "MicrosoftDocs/entra-docs-pr"
   ],
   "concurrency": 4,
-  "priority": "(whats-new|release-notes|what-s-new|new-features|deprecat|retire)"
+  "priority": "(whats-new|release-notes|what-s-new|new-features|deprecat|retire)",
+  "sourceLayout": true,
+  "maxRequestsPerSecond": 8
 }
